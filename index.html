@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entraînement Opérateur 911 - Apprentissage Anglais</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            font-weight: 900;
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .dialogue-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .dialogue-btn {
+            padding: 20px 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            white-space: normal;
+            word-wrap: break-word;
+        }
+
+        .dialogue-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .dialogue-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .dialogue-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .dialogue-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 8px 30px rgba(245, 87, 108, 0.5);
+            transform: scale(1.05);
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .control-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .control-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .control-btn:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .train-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .train-btn:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .train-btn.active {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            animation: pulse 1.5s infinite;
+        }
+
+        .karaoke-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+
+        .karaoke-btn:hover {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+        }
+
+        .karaoke-btn.active {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+            color: white;
+        }
+
+        .reset-btn:hover {
+            background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(107, 114, 128, 0.4);
+        }
+
+        .dialogue-content {
+            background: #f9fafb;
+            border-radius: 15px;
+            padding: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .line {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .line:hover {
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .line.operator {
+            border-left-color: #10b981;
+            background: linear-gradient(to right, #f0fdf4 0%, white 100%);
+        }
+
+        .line.other {
+            border-left-color: #f59e0b;
+            background: linear-gradient(to right, #fffbeb 0%, white 100%);
+        }
+
+        .line.active {
+            transform: scale(1.02);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+            animation: activePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes activePulse {
+            0%, 100% { box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4); }
+            50% { box-shadow: 0 15px 50px rgba(102, 126, 234, 0.6); }
+        }
+
+        .speaker {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .line.operator .speaker {
+            color: #10b981;
+        }
+
+        .line.other .speaker {
+            color: #f59e0b;
+        }
+
+        .text-row {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .label {
+            font-weight: bold;
+            min-width: 120px;
+            color: #4b5563;
+        }
+
+        .text {
+            flex: 1;
+            line-height: 1.6;
+        }
+
+        .english {
+            font-size: 1.1em;
+            color: #1f2937;
+        }
+
+        .line.operator .english {
+            font-weight: 900;
+            font-size: 1.3em;
+            color: #000000;
+            font-family: 'Arial', 'Helvetica', 'Verdana', sans-serif;
+            letter-spacing: 0.3px;
+            line-height: 1.6;
+        }
+
+        .french {
+            color: #dc2626 !important;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .phonetic {
+            color: #8b5cf6;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            font-size: 1.05em;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .audio-btn {
+            padding: 8px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s;
+        }
+
+        .audio-btn:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+        }
+
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ef4444;
+            margin: 15px 0;
+            min-height: 40px;
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3b82f6;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .instructions h3 {
+            color: #1e40af;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+            color: #1e3a8a;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .pause-indicator {
+            text-align: center;
+            font-size: 1.2em;
+            color: #10b981;
+            font-weight: bold;
+            padding: 10px;
+            background: #d1fae5;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: none;
+        }
+
+        .pause-indicator.visible {
+            display: block;
+        }
+
+        .karaoke-container {
+            background: #fff7ed;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 3px solid #f59e0b;
+            display: none;
+        }
+
+        .karaoke-container.active {
+            display: block;
+        }
+
+        .karaoke-line {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .karaoke-text {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 15px;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+
+        .karaoke-text.operator-text {
+            font-weight: 900;
+            font-size: 2em;
+            color: #000000;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .karaoke-french {
+            color: #dc2626 !important;
+            font-weight: 700;
+            font-size: 1.3em;
+        }
+
+        .karaoke-phonetic {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #7c3aed;
+            letter-spacing: 1px;
+        }
+
+        .word {
+            padding: 2px 4px;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        .word.correct {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .word.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .word.missing {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .recording {
+            text-align: center;
+            padding: 20px;
+            background: #fecaca;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .recording-indicator {
+            font-size: 2em;
+            color: #dc2626;
+            margin-bottom: 10px;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .karaoke-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .karaoke-control-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .record-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        .record-btn:hover {
+            background: #b91c1c;
+        }
+
+        .record-btn.recording {
+            animation: pulse 1s infinite;
+        }
+
+        .next-btn {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .next-btn:hover {
+            background: #2563eb;
+        }
+
+        .next-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .listen-btn {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .listen-btn:hover {
+            background: #7c3aed;
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .feedback.excellent {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .feedback.good {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .feedback.needs-practice {
+            background: #fef3c7;
+            color: #92400e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚨 Entraînement Opérateur 911 🚨</h1>
+        
+        <div class="instructions">
+            <h3>📋 Instructions :</h3>
+            <ul>
+                <li>🔊 Cliquez sur "Écouter" pour entendre chaque phrase de l'opérateur</li>
+                <li>🎯 Cliquez sur "Mode Entraînement" pour simuler un appel réel (sans validation vocale)</li>
+                <li>🎤 Cliquez sur "Mode Karaoké" pour un dialogue interactif automatique avec validation vocale</li>
+                <li>⏱️ En mode entraînement, vous aurez 8 secondes pour répondre après chaque phrase</li>
+                <li>✅ En mode karaoké : le protagoniste parle → vous répondez → validation automatique → phrase suivante</li>
+                <li>📖 Le texte défilera automatiquement pour vous guider</li>
+            </ul>
+        </div>
+
+        <div class="dialogue-selector" id="dialogueSelector"></div>
+
+        <div class="controls">
+            <button class="control-btn train-btn" id="trainBtn">▶️ Mode Entraînement</button>
+            <button class="control-btn karaoke-btn" id="karaokeBtn">🎤 Mode Karaoké</button>
+            <button class="control-btn reset-btn" id="resetBtn">🔄 Réinitialiser</button>
+        </div>
+
+        <div class="timer" id="timer"></div>
+        <div class="pause-indicator" id="pauseIndicator">⏸️ C'est à vous de répondre...</div>
+
+        <div class="karaoke-container" id="karaokeContainer">
+            <h2 style="text-align: center; color: #f59e0b; margin-bottom: 20px;">🎤 Mode Karaoké - Entraînement à la prononciation</h2>
+            
+            <div id="recordingStatus"></div>
+            <div id="scoreDisplay"></div>
+            
+            <div class="karaoke-line">
+                <div class="speaker" id="karaokeSpeaker"></div>
+                <div id="karaokeText" style="font-size: 1.4em; font-weight: 600; color: #1f2937; margin-bottom: 15px; line-height: 1.8;"></div>
+                <div class="text-row">
+                    <span class="label">🇫🇷 Traduction:</span>
+                    <span id="karaokeFrench" style="color: #dc2626; font-weight: 700; font-size: 1.3em;"></span>
+                </div>
+                <div class="text-row">
+                    <span class="label">📖 Prononciation:</span>
+                    <span id="karaokePhonetic" style="font-family: Arial, Helvetica, sans-serif; font-size: 1.3em; font-weight: 600; color: #7c3aed; letter-spacing: 1px;"></span>
+                </div>
+            </div>
+
+            <div id="feedback"></div>
+
+            <div class="karaoke-controls">
+                <button class="karaoke-control-btn listen-btn" id="listenKaraokeBtn" style="display: none;">🔊 Écouter le modèle</button>
+                <button class="karaoke-control-btn record-btn" id="recordBtn" style="display: none;">🎤 Enregistrer ma voix</button>
+                <button class="karaoke-control-btn next-btn" id="nextKaraokeBtn" style="display: none;" disabled>➡️ Phrase suivante</button>
+                <div style="text-align: center; color: #6b7280; font-style: italic; width: 100%;">
+                    💡 Le mode karaoké est automatique : écoutez, parlez, puis le système valide et continue !
+                </div>
+            </div>
+        </div>
+
+        <div class="dialogue-content" id="dialogueContent"></div>
+    </div>
+
+    <script>
+        const dialogues = [
+            {
+                title: "📚 BASE - Phrases Communes",
+                lines: [
+                    {
+                        speaker: "Operator",
+                        english: "911 operator. What is your emergency?",
+                        french: "Opérateur du 911. Quelle est votre urgence ?",
+                        phonetic: "Naïne-wonne-wonne operéteur. Ouatt iz ior imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the address of the emergency?",
+                        french: "Quelle est l'adresse de l'urgence ?",
+                        phonetic: "Ouatts thi euddrèss euv thi imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the telephone number you're calling from?",
+                        french: "Quel est le numéro de téléphone d'où vous appelez ?",
+                        phonetic: "Ouatts theu tèleufonn neummbeur ior kolinneu fromm?"
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Tell me exactly what has happened.",
+                        french: "Dites-moi exactement ce qui s'est passé.",
+                        phonetic: "Tèl mi igzaktli ouatt haz hapeuneude."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "I see... What's your name? How old are you?",
+                        french: "Je vois... Quel est votre nom ? Quel âge avez-vous ?",
+                        phonetic: "Aï si... Ouatts ior néïm? Haou olde ar you?"
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's your telephone number?",
+                        french: "Quel est votre numéro de téléphone ?",
+                        phonetic: "Ouatts ior tèleufonn neummbeur?"
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What happened?",
+                        french: "Que s'est-il passé ?",
+                        phonetic: "Ouatt hapeuneude?"
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Are you alone?",
+                        french: "Êtes-vous seul(e) ?",
+                        phonetic: "Ar you eulonn?"
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Do you take medicines?",
+                        french: "Prenez-vous des médicaments ?",
+                        phonetic: "Dou you téïk mèdeusinz?"
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Tell me more about how you're feeling now.",
+                        french: "Dites-m'en plus sur comment vous vous sentez maintenant.",
+                        phonetic: "Tèl mi mor eubaoutt haou ior filinneu naou."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's your name? How old are you?",
+                        french: "Quel est votre nom ? Quel âge avez-vous ?",
+                        phonetic: "Ouatts ior néïm? Haou olde ar you?"
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "I see.",
+                        french: "Je vois.",
+                        phonetic: "Aï si."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Don't worry.",
+                        french: "Ne vous inquiétez pas.",
+                        phonetic: "Donnt ouori."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Help is on its way.",
+                        french: "L'aide est en route.",
+                        phonetic: "Hèlp iz onne its ouéï."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Please calm down.",
+                        french: "S'il vous plaît, calmez-vous.",
+                        phonetic: "Pliz kamm daounn."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Bye!",
+                        french: "Au revoir !",
+                        phonetic: "Baï!"
+                    }
+                ]
+            },
+            {
+                title: "🍌 1. THE BANANA PEEL",
+                lines: [
+                    {
+                        speaker: "Operator",
+                        english: "911 operator. What is your emergency?",
+                        french: "Opérateur du 911. Quelle est votre urgence ?",
+                        phonetic: "Naïne-wonne-wonne operéteur. Ouatt iz ior imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Old woman",
+                        english: "I need help! Ouch! I slipped on a banana peel in my kitchen... I fell down and I think my hip is broken...",
+                        french: "J'ai besoin d'aide ! Aïe ! J'ai glissé sur une peau de banane dans ma cuisine... Je suis tombée et je pense que ma hanche est cassée...",
+                        phonetic: "Aï nid hèlp! Aoutch! Aï slipt onne eu beunaneu pil inne maï kitcheunn... Aï fèl daounn eunnde aï thinke maï hip iz brokeunn..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Are you alone?",
+                        french: "Êtes-vous seule ?",
+                        phonetic: "Ar you eulonn?"
+                    },
+                    {
+                        speaker: "Old woman",
+                        english: "Yes, I am.",
+                        french: "Oui, je le suis.",
+                        phonetic: "Yès, aï am."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's your address?",
+                        french: "Quelle est votre adresse ?",
+                        phonetic: "Ouatts ior euddrèss?"
+                    },
+                    {
+                        speaker: "Old woman",
+                        english: "84, bd du Redon. 9th district.",
+                        french: "84, boulevard du Redon. 9ème arrondissement.",
+                        phonetic: "Éti-for, bioulvard dou Reudonne. Naïnth distrikt."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's your telephone number?",
+                        french: "Quel est votre numéro de téléphone ?",
+                        phonetic: "Ouatts ior tèleufonnneummbeur?"
+                    },
+                    {
+                        speaker: "Old woman",
+                        english: "04.91.12.34.56",
+                        french: "Zéro quatre, quatre-vingt-onze, douze, trente-quatre, cinquante-six",
+                        phonetic: "Zirou for, naïnti-wonne, touèlv, therti-for, fifti-siks."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "I see... What's your name? How old are you?",
+                        french: "Je vois... Quel est votre nom ? Quel âge avez-vous ?",
+                        phonetic: "Aï si... Ouatts ior néïm? Haou olde ar you?"
+                    },
+                    {
+                        speaker: "Old woman",
+                        english: "My name's Theresa May. I'm 80.",
+                        french: "Mon nom est Theresa May. J'ai 80 ans.",
+                        phonetic: "Maï néïmz Teuriza Méï. Aïm éïti."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Do you take medicines?",
+                        french: "Prenez-vous des médicaments ?",
+                        phonetic: "Dou you téïk mèdeusinz?"
+                    },
+                    {
+                        speaker: "Old woman",
+                        english: "Yes, I do. I only take medication for my blood pressure.",
+                        french: "Oui. Je prends seulement des médicaments pour ma tension artérielle.",
+                        phonetic: "Yès, aï dou. Aï onnli téïk mèdikéïcheune for maï bleude prècheur."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Tell me more about how you're feeling now.",
+                        french: "Dites-m'en plus sur comment vous vous sentez maintenant.",
+                        phonetic: "Tèl mi mor eubaoutt haou ior filinneu naou."
+                    },
+                    {
+                        speaker: "Old woman",
+                        english: "Well... It's very painful... It's bruising and swelling around my hip... And I can't stand up... I'm healthy, you know... I'm very sad to be like this... Fortunately my door isn't locked... Can you help me?",
+                        french: "Eh bien... C'est très douloureux... Ça fait des bleus et ça gonfle autour de ma hanche... Et je ne peux pas me lever... Je suis en bonne santé, vous savez... Je suis très triste d'être comme ça... Heureusement ma porte n'est pas verrouillée... Pouvez-vous m'aider ?",
+                        phonetic: "Ouèl... Its vèri péïnnfoule... Its brouzinneu eunnde souèlinneu euraounnd maï hip... Eunnde aï kantt stannd eup... Aïm hèlthi, you no... Aïm vèri sad tou bi laïk this... Fortchouneutli maï dor izeunte lokt... Kann you hèlp mi?"
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Yes, I can. Don't worry. Help is on its way! You can hang up! Bye!",
+                        french: "Oui, je peux. Ne vous inquiétez pas. L'aide est en route ! Vous pouvez raccrocher ! Au revoir !",
+                        phonetic: "Yès, aï kann. Donnt ouori. Hèlp iz onne its ouéï! You kann hanneu eup! Baï!"
+                    },
+                    {
+                        speaker: "Old woman",
+                        english: "O.K. Thank you... Bye!",
+                        french: "D'accord. Merci... Au revoir !",
+                        phonetic: "O-kéï. Thannk you... Baï!"
+                    }
+                ]
+            },
+            {
+                title: "🔋 2. THE BUTTON BATTERY",
+                lines: [
+                    {
+                        speaker: "Operator",
+                        english: "911 operator. What is your emergency?",
+                        french: "Opérateur du 911. Quelle est votre urgence ?",
+                        phonetic: "Naïne-wonne-wonne operéteur. Ouatt iz ior imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "Help! Help me! My baby has swallowed a button battery...",
+                        french: "À l'aide ! Aidez-moi ! Mon bébé a avalé une pile bouton...",
+                        phonetic: "Hèlp! Hèlp mi! Maï bébé haz soualowd eu beuttone batteri..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What is the name of your child? How old is he/she?",
+                        french: "Quel est le nom de votre enfant ? Quel âge a-t-il/elle ?",
+                        phonetic: "Ouatt iz theu néïm euv ior tchaïlde? Haou olde iz hi/chi?"
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "She's Olivia... Olivia Jones... She's just 2...",
+                        french: "Elle s'appelle Olivia... Olivia Jones... Elle a seulement 2 ans...",
+                        phonetic: "Chiz Olivia... Olivia Djonnz... Chiz djeust tou..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the address of the emergency?",
+                        french: "Quelle est l'adresse de l'urgence ?",
+                        phonetic: "Ouatts thi euddrèss euv thi imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "416, chemin de la Madrague Ville.",
+                        french: "416, chemin de la Madrague Ville.",
+                        phonetic: "For-wonne-siks, cheuminn deu la Madrageu Vil."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the telephone number you're calling from?",
+                        french: "Quel est le numéro de téléphone d'où vous appelez ?",
+                        phonetic: "Ouatts theu tèleufonn neummbeur ior kolinneu fromm?"
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "06.12.34.56.78.",
+                        french: "Zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit.",
+                        phonetic: "Zirou siks, touèlv, therti-for, fifti-siks, sèveunti-éït."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Tell me exactly what has happened.",
+                        french: "Dites-moi exactement ce qui s'est passé.",
+                        phonetic: "Tèl mi igzaktli ouatt haz hapeuneude."
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "I was going to insert a new button battery in my watch when she took it and swallowed it in an instant... Oh my God...",
+                        french: "J'allais insérer une nouvelle pile bouton dans ma montre quand elle l'a prise et l'a avalée en un instant... Oh mon Dieu...",
+                        phonetic: "Aï ouaz goïnneu tou innseurte eu niou beuttone batteri inn maï ouatch ouènn chi touk it eunnde soualowd it inn eunn innsteunnte... O maï Gad..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Calm down! When did it happen? Is she conscious?",
+                        french: "Calmez-vous ! Quand est-ce arrivé ? Est-elle consciente ?",
+                        phonetic: "Kamm daounn! Ouènn did it hapeunn? Iz chi konncheuss?"
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "It has just happened... Yes, she is. She's even fine...",
+                        french: "Ça vient juste d'arriver... Oui, elle l'est. Elle va même bien...",
+                        phonetic: "It haz djeust hapeuneude... Yès, chi iz. Chiz iveunn faïnn..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "I see... Listen to me. It's very dangerous because it can cause internal burns or internal bleeding... So you have to go immediately to A. and E. Don't worry. It'll be O.K. Bye!",
+                        french: "Je vois... Écoutez-moi. C'est très dangereux car ça peut causer des brûlures internes ou des saignements internes... Donc vous devez aller immédiatement aux urgences. Ne vous inquiétez pas. Ça ira. Au revoir !",
+                        phonetic: "Aï si... Lisseunn tou mi. Its vèri déïnndjeureusse bikoz it kann koz innteurneul beurnz or innteurneul blidinneu... So you hav tou go imidjeutli tou É eunnde I. Donnt ouori. Itl bi O-kéï. Baï!"
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "Yes... We're going... We're leaving... Thank you! Bye!",
+                        french: "Oui... On y va... On part... Merci ! Au revoir !",
+                        phonetic: "Yès... Ouir goïnneu... Ouir livinneu... Thannk you! Baï!"
+                    }
+                ]
+            },
+            {
+                title: "💊 3. BLUE OVERDOSE",
+                lines: [
+                    {
+                        speaker: "Operator",
+                        english: "911 operator. What is your emergency?",
+                        french: "Opérateur du 911. Quelle est votre urgence ?",
+                        phonetic: "Naïne-wonne-wonne operéteur. Ouatt iz ior imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "I need help! I'm afraid I've taken too many pills.",
+                        french: "J'ai besoin d'aide ! J'ai peur d'avoir pris trop de pilules.",
+                        phonetic: "Aï nid hèlp! Aïm eufréïde aïv téïkeunn tou mèni pilz."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the address of the emergency?",
+                        french: "Quelle est l'adresse de l'urgence ?",
+                        phonetic: "Ouatts thi euddrèss euv thi imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "1, rue de l'Espoir. 13001 Marseille.",
+                        french: "1, rue de l'Espoir. 13001 Marseille.",
+                        phonetic: "Wonne, rou deu lèspouare. Wonne-thri-zirou-zirou-wonne Marseï."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the telephone number you're calling from?",
+                        french: "Quel est le numéro de téléphone d'où vous appelez ?",
+                        phonetic: "Ouatts theu tèleufonn neummbeur ior kolinneu fromm?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "06.65.70.37.92.",
+                        french: "Zéro six, soixante-cinq, soixante-dix, trente-sept, quatre-vingt-douze.",
+                        phonetic: "Zirou siks, sikssti-faïv, sèveunti, therti-sèveunn, naïnti-tou."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Tell me exactly what happened.",
+                        french: "Dites-moi exactement ce qui s'est passé.",
+                        phonetic: "Tèl mi igzaktli ouatt hapeuneude."
+                    },
+                    {
+                        speaker: "Man",
+                        english: "Well... Of course I don't need it but... I've taken Viagra. Too many pills.",
+                        french: "Eh bien... Bien sûr je n'en ai pas besoin mais... J'ai pris du Viagra. Trop de pilules.",
+                        phonetic: "Ouèl... Euv kors aï donnt nid it beutt... Aïv téïkeunn Vaïagra. Tou mèni pilz."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "I see... What's your name? How old are you?",
+                        french: "Je vois... Quel est votre nom ? Quel âge avez-vous ?",
+                        phonetic: "Aï si... Ouatts ior néïm? Haou olde ar you?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "Gordon Brown. I'm 40.",
+                        french: "Gordon Brown. J'ai 40 ans.",
+                        phonetic: "Gordeune Braounn. Aïm forti."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "First tell me how many pills you have swallowed. Then tell me more about how you're feeling now...",
+                        french: "D'abord dites-moi combien de pilules vous avez avalées. Ensuite dites-m'en plus sur comment vous vous sentez maintenant...",
+                        phonetic: "Feurst tèl mi haou mèni pilz you hav soualowd. Thènn tèl mi mor eubaoutt haou ior filinneu naou..."
+                    },
+                    {
+                        speaker: "Man",
+                        english: "Well... I think 3. I've got a painful erection, a splitting headache, and my vision is altered. I've got another problem... I've intense blue-tinted vision...",
+                        french: "Eh bien... Je pense 3. J'ai une érection douloureuse, un terrible mal de tête, et ma vision est altérée. J'ai un autre problème... J'ai une vision teintée de bleu intense...",
+                        phonetic: "Ouèl... Aï thinnk thri. Aïv gott eu péïnnfoule irekcheune, eu splittinneu hèdéïk, eunnde maï vijeunn iz olteureude. Aïv gott eunneuther problèmm... Aïv innntènnss blou-tinntide vijeunn..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Well... You have to go straight to A and E. Don't worry. Are you alone?",
+                        french: "Eh bien... Vous devez aller directement aux urgences. Ne vous inquiétez pas. Êtes-vous seul ?",
+                        phonetic: "Ouèl... You hav tou go stréïte tou É eunnde I. Donnt ouori. Ar you eulonn?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "No, I am not. My wife is going to drive me to the hospital. Thank you.",
+                        french: "Non, je ne le suis pas. Ma femme va me conduire à l'hôpital. Merci.",
+                        phonetic: "No, aï am nott. Maï ouaïf iz goïnneu tou draïv mi tou thi hospitl. Thannk you."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Good bye.",
+                        french: "Au revoir.",
+                        phonetic: "Goud baï."
+                    }
+                ]
+            },
+            {
+                title: "🩸 4. NOSEBLEED",
+                lines: [
+                    {
+                        speaker: "Operator",
+                        english: "911 operator. What is your emergency?",
+                        french: "Opérateur du 911. Quelle est votre urgence ?",
+                        phonetic: "Naïne-wonne-wonne operéteur. Ouatt iz ior imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "I need help. Please, help me. I'm bleeding.",
+                        french: "J'ai besoin d'aide. S'il vous plaît, aidez-moi. Je saigne.",
+                        phonetic: "Aï nid hèlp. Pliz, hèlp mi. Aïm blidinneu."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the address of the emergency?",
+                        french: "Quelle est l'adresse de l'urgence ?",
+                        phonetic: "Ouatts thi euddrèss euv thi imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "86, bd du Redon. 9th district.",
+                        french: "86, boulevard du Redon. 9ème arrondissement.",
+                        phonetic: "Éti-siks, bioulvard dou Reudonne. Naïnth distrikt."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the telephone number you're calling from?",
+                        french: "Quel est le numéro de téléphone d'où vous appelez ?",
+                        phonetic: "Ouatts theu tèleufonn neummbeur ior kolinneu fromm?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "04.91.45.67.89.",
+                        french: "Zéro quatre, quatre-vingt-onze, quarante-cinq, soixante-sept, quatre-vingt-neuf.",
+                        phonetic: "Zirou for, naïnti-wonne, forti-faïv, sikssti-sèveunn, éïti-naïnn."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What happened?",
+                        french: "Que s'est-il passé ?",
+                        phonetic: "Ouatt hapeuneude?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "My nose can't stop bleeding. It has been bleeding for more than 30 minutes!",
+                        french: "Mon nez ne peut pas s'arrêter de saigner. Il saigne depuis plus de 30 minutes !",
+                        phonetic: "Maï noz kantt stopp blidinneu. It haz binn blidinneu for mor thann therti minnits!"
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's your name?",
+                        french: "Quel est votre nom ?",
+                        phonetic: "Ouatts ior néïm?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "My name's Henry Tudor.",
+                        french: "Mon nom est Henry Tudor.",
+                        phonetic: "Maï néïmz Hènri Tioudeur."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "How old are you?",
+                        french: "Quel âge avez-vous ?",
+                        phonetic: "Haou olde ar you?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "I'm 65.",
+                        french: "J'ai 65 ans.",
+                        phonetic: "Aïm sikssti-faïv."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Do you take an anticoagulant?",
+                        french: "Prenez-vous un anticoagulant ?",
+                        phonetic: "Dou you téïk eunn annti-koagiuleunnte?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "Yes, I do.",
+                        french: "Oui.",
+                        phonetic: "Yès, aï dou."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Please calm down. Sit down and firmly pinch the soft part of your nose for ten minutes.",
+                        french: "S'il vous plaît, calmez-vous. Asseyez-vous et pincez fermement la partie molle de votre nez pendant dix minutes.",
+                        phonetic: "Pliz kamm daounn. Sitt daounn eunnde feurmli pinntch theu sofft parte euv ior noz for tènn minnits."
+                    },
+                    {
+                        speaker: "Man",
+                        english: "O.K.",
+                        french: "D'accord.",
+                        phonetic: "O-kéï."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Help is on its way. Bye!",
+                        french: "L'aide est en route. Au revoir !",
+                        phonetic: "Hèlp iz onne its ouéï. Baï!"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "Thank",
+                        french: "Merci",
+                        phonetic: "Thannk"
+                    }
+                ]
+            },
+            {
+                title: "💔 5. FEMALE HEART ATTACK",
+                lines: [
+                    {
+                        speaker: "Operator",
+                        english: "911 operator. What's your emergency?",
+                        french: "Opérateur du 911. Quelle est votre urgence ?",
+                        phonetic: "Naïne-wonne-wonne operéteur. Ouatts ior imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Woman",
+                        english: "I feel funny... I'm very tired. I'm anxious about that.",
+                        french: "Je me sens bizarre... Je suis très fatiguée. Je suis anxieuse à ce sujet.",
+                        phonetic: "Aï fil feuneuni... Aïm vèri taïeureude. Aïm annkcheuss eubaoutt thatt."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the address of the emergency?",
+                        french: "Quelle est l'adresse de l'urgence ?",
+                        phonetic: "Ouatts thi euddrèss euv thi imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Woman",
+                        english: "85, bd du Redon in the 9th district.",
+                        french: "85, boulevard du Redon dans le 9ème arrondissement.",
+                        phonetic: "Éti-faïv, bioulvard dou Reudonne inn theu naïnth distrikt."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the telephone number?",
+                        french: "Quel est le numéro de téléphone ?",
+                        phonetic: "Ouatts theu tèleufonn neummbeur?"
+                    },
+                    {
+                        speaker: "Woman",
+                        english: "04.91.23.56.78.",
+                        french: "Zéro quatre, quatre-vingt-onze, vingt-trois, cinquante-six, soixante-dix-huit.",
+                        phonetic: "Zirou for, naïnti-wonne, touènti-thri, fifti-siks, sèveunti-éït."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's your name? How old are you?",
+                        french: "Quel est votre nom ? Quel âge avez-vous ?",
+                        phonetic: "Ouatts ior néïm? Haou olde ar you?"
+                    },
+                    {
+                        speaker: "Woman",
+                        english: "My name's Joan Fontaine. I'm 50.",
+                        french: "Mon nom est Joan Fontaine. J'ai 50 ans.",
+                        phonetic: "Maï néïmz Djone Fonntéïnn. Aïm fifti."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Do you take medicines? Have you got allergies?",
+                        french: "Prenez-vous des médicaments ? Avez-vous des allergies ?",
+                        phonetic: "Dou you téïk mèdeusinz? Hav you gott aleurddjiz?"
+                    },
+                    {
+                        speaker: "Woman",
+                        english: "Yes, I do. A pill a day for my B.P. No, I haven't.",
+                        french: "Oui. Une pilule par jour pour ma tension artérielle. Non, je n'en ai pas.",
+                        phonetic: "Yès, aï dou. Eu pil eu déï for maï bi-pi. No, aï haveunte."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Have you just practised sport?",
+                        french: "Venez-vous juste de faire du sport ?",
+                        phonetic: "Hav you djeust praktisste sportt?"
+                    },
+                    {
+                        speaker: "Woman",
+                        english: "No, I haven't.",
+                        french: "Non.",
+                        phonetic: "No, aï haveunte."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Please tell me more about your symptoms.",
+                        french: "S'il vous plaît, dites-m'en plus sur vos symptômes.",
+                        phonetic: "Pliz tèl mi mor eubaoutt ior simmpteumz."
+                    },
+                    {
+                        speaker: "Woman",
+                        english: "Well... I've been tired for about one month. But today I'm really exhausted and I've got difficulty breathing...",
+                        french: "Eh bien... Je suis fatiguée depuis environ un mois. Mais aujourd'hui je suis vraiment épuisée et j'ai du mal à respirer...",
+                        phonetic: "Ouèl... Aïv binn taïeureude for eubaoutt wonne meunth. Beutt teudéï aïm riili igzostide eunnde aïv gott difikeulti brithinneu..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Is that all?",
+                        french: "C'est tout ?",
+                        phonetic: "Iz thatt ol?"
+                    },
+                    {
+                        speaker: "Woman",
+                        english: "No, it isn't. I've had heartburn and nausea. I've taken some medicines but there was no relief at all. My skin is very pale and I'm sweating.",
+                        french: "Non. J'ai eu des brûlures d'estomac et des nausées. J'ai pris des médicaments mais il n'y a eu aucun soulagement. Ma peau est très pâle et je transpire.",
+                        phonetic: "No, it izeunte. Aïv had hartbeurn eunnde nozieueu. Aïv téïkeunn seumm mèdeusinz beutt ther ouaz no rilif att ol. Maï skinn iz vèri péïl eunnde aïm souètinneu."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "I see... I'm going to send you an ambulance. Please lay down till the help arrives.",
+                        french: "Je vois... Je vais vous envoyer une ambulance. S'il vous plaît, allongez-vous jusqu'à ce que l'aide arrive.",
+                        phonetic: "Aï si... Aïm goïnneu tou sènnd you eunn ambioulannss. Pliz léï daounn till theu hèlp euraïvz."
+                    },
+                    {
+                        speaker: "Woman",
+                        english: "Thank you so much.",
+                        french: "Merci beaucoup.",
+                        phonetic: "Thannk you so meutch."
+                    }
+                ]
+            },
+            {
+                title: "🍺 6. ALCOHOL COMA",
+                lines: [
+                    {
+                        speaker: "Operator",
+                        english: "911 operator. What is your emergency?",
+                        french: "Opérateur du 911. Quelle est votre urgence ?",
+                        phonetic: "Naïne-wonne-wonne operéteur. Ouatt iz ior imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "I need help! My boyfriend is unconscious and he can't be awakened...",
+                        french: "J'ai besoin d'aide ! Mon petit ami est inconscient et il ne peut pas être réveillé...",
+                        phonetic: "Aï nid hèlp! Maï boïfrènnd iz eunnkonncheuss eunnde hi kantt bi euouéïkeuneude..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the address of the emergency?",
+                        french: "Quelle est l'adresse de l'urgence ?",
+                        phonetic: "Ouatts thi euddrèss euv thi imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "84, bd du Redon. 9th district.",
+                        french: "84, boulevard du Redon. 9ème arrondissement.",
+                        phonetic: "Éti-for, bioulvard dou Reudonne. Naïnth distrikt."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the telephone number you're calling from?",
+                        french: "Quel est le numéro de téléphone d'où vous appelez ?",
+                        phonetic: "Ouatts theu tèleufonn neummbeur ior kolinneu fromm?"
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "04.91.12.34.56.",
+                        french: "Zéro quatre, quatre-vingt-onze, douze, trente-quatre, cinquante-six.",
+                        phonetic: "Zirou for, naïnti-wonne, touèlv, therti-for, fifti-siks."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Tell me exactly what has happened.",
+                        french: "Dites-moi exactement ce qui s'est passé.",
+                        phonetic: "Tèl mi igzaktli ouatt haz hapeuneude."
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "I came home late tonight and I found my boyfriend lying on the ground. I think he had a boozy night. There are bottles of wine all around him. I can see he has vomited. Please help him!",
+                        french: "Je suis rentrée tard ce soir et j'ai trouvé mon petit ami allongé par terre. Je pense qu'il a eu une soirée arrosée. Il y a des bouteilles de vin tout autour de lui. Je peux voir qu'il a vomi. S'il vous plaît, aidez-le !",
+                        phonetic: "Aï kéïm homm léïte teunaïte eunnde aï faounnd maï boïfrènnd laïïnneu onne theu graounnd. Aï thinnk hi had eu bouzi naïte. Ther ar bottlz euv ouaïnn ol euraounnd himm. Aï kann si hi haz vomitide. Pliz hèlp himm!"
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "I see... What's his name? How old is he?",
+                        french: "Je vois... Quel est son nom ? Quel âge a-t-il ?",
+                        phonetic: "Aï si... Ouatts hiz néïm? Haou olde iz hi?"
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "His name is David Budd. He's 30.",
+                        french: "Il s'appelle David Budd. Il a 30 ans.",
+                        phonetic: "Hiz néïm iz Déïvid Beudd. Hiz therti."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Tell me more about how he's feeling now.",
+                        french: "Dites-m'en plus sur comment il se sent maintenant.",
+                        phonetic: "Tèl mi mor eubaoutt haou hiz filinneu naou."
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "His face is pale... Well... I'm so afraid I have just slapped his face to wake him up... He's still unconscious. His breathing is irregular...",
+                        french: "Son visage est pâle... Eh bien... J'ai tellement peur que je viens de lui gifler le visage pour le réveiller... Il est toujours inconscient. Sa respiration est irrégulière...",
+                        phonetic: "Hiz féïss iz péïl... Ouèl... Aïm so eufréïde aï hav djeust slapte hiz féïss tou ouéïk himm eup... Hiz still eunnkonncheuss. Hiz brithinneu iz irrègiouleur..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Please stop it. It isn't necessary. Don't worry. Now lay him on his side in the recovery position. Cover him with a blanket. Stay with him until medical help arrives. Bye!",
+                        french: "S'il vous plaît, arrêtez. Ce n'est pas nécessaire. Ne vous inquiétez pas. Maintenant, allongez-le sur le côté en position de récupération. Couvrez-le avec une couverture. Restez avec lui jusqu'à ce que l'aide médicale arrive. Au revoir !",
+                        phonetic: "Pliz stopp it. It izeunte nèsèssèri. Donnt ouori. Naou léï himm onne hiz saïde inn theu rikeuveuri peuzicheune. Keuveur himm ouith eu blannkit. Stéï ouith himm eunntil mèdikl hèlp euraïvz. Baï!"
+                    },
+                    {
+                        speaker: "Young woman",
+                        english: "OK... I'm going to do that... Thank you... Bye!",
+                        french: "D'accord... Je vais faire ça... Merci... Au revoir !",
+                        phonetic: "O-kéï... Aïm goïnneu tou dou thatt... Thannk you... Baï!"
+                    }
+                ]
+            },
+            {
+                title: "☁️ 7. DEADLY LAUGHING GAS",
+                lines: [
+                    {
+                        speaker: "Operator",
+                        english: "911 operator. What is your emergency?",
+                        french: "Opérateur du 911. Quelle est votre urgence ?",
+                        phonetic: "Naïne-wonne-wonne operéteur. Ouatt iz ior imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "I need help. Help me please...",
+                        french: "J'ai besoin d'aide. Aidez-moi s'il vous plaît...",
+                        phonetic: "Aï nid hèlp. Hèlp mi pliz..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the address of the emergency?",
+                        french: "Quelle est l'adresse de l'urgence ?",
+                        phonetic: "Ouatts thi euddrèss euv thi imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "La Calade-416, chemin de la Madrague-Ville.",
+                        french: "La Calade-416, chemin de la Madrague-Ville.",
+                        phonetic: "La Kalad-for-wonne-siks, cheuminn deu la Madrageu-Vil."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the telephone you're calling from?",
+                        french: "Quel est le téléphone d'où vous appelez ?",
+                        phonetic: "Ouatts theu tèleufonn ior kolinneu fromm?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "04.91.34.56.78",
+                        french: "Zéro quatre, quatre-vingt-onze, trente-quatre, cinquante-six, soixante-dix-huit.",
+                        phonetic: "Zirou for, naïnti-wonne, therti-for, fifti-siks, sèveunti-éït."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Tell me exactly what has happened.",
+                        french: "Dites-moi exactement ce qui s'est passé.",
+                        phonetic: "Tèl mi igzaktli ouatt haz hapeuneude."
+                    },
+                    {
+                        speaker: "Man",
+                        english: "It's my pal. He's having breathing difficulties. His heart rate is rapid. He's having convulsions and his lips are bluish.",
+                        french: "C'est mon pote. Il a des difficultés respiratoires. Son rythme cardiaque est rapide. Il a des convulsions et ses lèvres sont bleuâtres.",
+                        phonetic: "Its maï pal. Hiz havinneu brithinneu difikeultiz. Hiz harte réïte iz rapidde. Hiz havinneu keunnveulcheunz eunnde hiz lips ar blouich."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "I see. What's his name?",
+                        french: "Je vois. Quel est son nom ?",
+                        phonetic: "Aï si. Ouatts hiz néïm?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "His name is Pete Doherty.",
+                        french: "Il s'appelle Pete Doherty.",
+                        phonetic: "Hiz néïm iz Pite Doeureti."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "How old is he?",
+                        french: "Quel âge a-t-il ?",
+                        phonetic: "Haou olde iz hi?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "He's 22. I'm afraid! And all my pals ran away when they saw him like this...",
+                        french: "Il a 22 ans. J'ai peur ! Et tous mes potes se sont enfuis quand ils l'ont vu comme ça...",
+                        phonetic: "Hiz touènti-tou. Aïm eufréïde! Eunnde ol maï palz rann euouéï ouènn théï so himm laïk this..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Please calm down. Tell me more about what happened.",
+                        french: "S'il vous plaît, calmez-vous. Dites-m'en plus sur ce qui s'est passé.",
+                        phonetic: "Pliz kamm daounn. Tèl mi mor eubaoutt ouatt hapeuneude."
+                    },
+                    {
+                        speaker: "Man",
+                        english: "We were having a party... It was a boozy night: drinking, smoking weed, etc... Pete decided to have laughing gas. He's used to it. And suddenly there was a problem... He couldn't breathe in a normal way... And now he is semi-conscious. I'm alone with him... I don't want him to die...",
+                        french: "On faisait une fête... C'était une soirée arrosée : boire, fumer de l'herbe, etc... Pete a décidé de prendre du gaz hilarant. Il en a l'habitude. Et soudain il y a eu un problème... Il ne pouvait pas respirer normalement... Et maintenant il est semi-conscient. Je suis seul avec lui... Je ne veux pas qu'il meure...",
+                        phonetic: "Oui oueur havinneu eu parti... It ouaz eu bouzi naïte: drinnkinneu, smokinneu ouid, ètsèteura... Pite disaïdide tou hav lafinneu gaz. Hiz iouzde tou it. Eunnde seuddeunli ther ouaz eu problèmm... Hi koudeunte brith inn eu normeul ouéï... Eunnde naou hi iz sèmi-konncheuss. Aïm eulonn ouith himm... Aï donnt ouonnt himm tou daï..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "I see. Don't worry, Sir. Ventilate the room and stay with him. Don't move him and put a blanket on him. Help is on its way. Bye!",
+                        french: "Je vois. Ne vous inquiétez pas, Monsieur. Aérez la pièce et restez avec lui. Ne le bougez pas et mettez une couverture sur lui. L'aide est en route. Au revoir !",
+                        phonetic: "Aï si. Donnt ouori, Seur. Vènntiléïte theu roum eunnde stéï ouith himm. Donnt mouv himm eunnde poutt eu blannkit onne himm. Hèlp iz onne its ouéï. Baï!"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "Thank you. Bye!",
+                        french: "Merci. Au revoir !",
+                        phonetic: "Thannk you. Baï!"
+                    }
+                ]
+            },
+            {
+                title: "🥜 8. FOOD ALLERGY",
+                lines: [
+                    {
+                        speaker: "Operator",
+                        english: "911 operator. What is your emergency?",
+                        french: "Opérateur du 911. Quelle est votre urgence ?",
+                        phonetic: "Naïne-wonne-wonne operéteur. Ouatt iz ior imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "I need help. Help me please...",
+                        french: "J'ai besoin d'aide. Aidez-moi s'il vous plaît...",
+                        phonetic: "Aï nid hèlp. Hèlp mi pliz..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the address of the emergency?",
+                        french: "Quelle est l'adresse de l'urgence ?",
+                        phonetic: "Ouatts thi euddrèss euv thi imeurdjeunssi?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "La Calade-416, chemin de la Madrague-Ville.",
+                        french: "La Calade-416, chemin de la Madrague-Ville.",
+                        phonetic: "La Kalad-for-wonne-siks, cheuminn deu la Madrageu-Vil."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "What's the telephone you're calling from?",
+                        french: "Quel est le téléphone d'où vous appelez ?",
+                        phonetic: "Ouatts theu tèleufonn ior kolinneu fromm?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "04.91.34.56.78",
+                        french: "Zéro quatre, quatre-vingt-onze, trente-quatre, cinquante-six, soixante-dix-huit.",
+                        phonetic: "Zirou for, naïnti-wonne, therti-for, fifti-siks, sèveunti-éït."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Tell me exactly what has happened.",
+                        french: "Dites-moi exactement ce qui s'est passé.",
+                        phonetic: "Tèl mi igzaktli ouatt haz hapeuneude."
+                    },
+                    {
+                        speaker: "Man",
+                        english: "It's my wife. She's having a food allergy. She's having breathing difficulties.",
+                        french: "C'est ma femme. Elle a une allergie alimentaire. Elle a des difficultés respiratoires.",
+                        phonetic: "Its maï ouaïf. Chiz havinneu eu foud aleurdji. Chiz havinneu brithinneu difikeultiz."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "I see. What's her name?",
+                        french: "Je vois. Quel est son nom ?",
+                        phonetic: "Aï si. Ouatts heur néïm?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "Her name is Margaret Beaufort.",
+                        french: "Elle s'appelle Margaret Beaufort.",
+                        phonetic: "Heur néïm iz Margarett Bofort."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "How old is she?",
+                        french: "Quel âge a-t-elle ?",
+                        phonetic: "Haou olde iz chi?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "She's 40. I'm afraid!",
+                        french: "Elle a 40 ans. J'ai peur !",
+                        phonetic: "Chiz forti. Aïm eufréïde!"
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Please calm down. Don't you have an antihistamine in the medicine cabinet, in a bag, or elsewhere?",
+                        french: "S'il vous plaît, calmez-vous. N'avez-vous pas un antihistaminique dans l'armoire à pharmacie, dans un sac, ou ailleurs ?",
+                        phonetic: "Pliz kamm daounn. Donnt you hav eunn annti-histeumin inn theu mèdeusinn kabinètt, inn eu bag, or èlsouèr?"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "I'm stupid! Of course in her bag... Yes! But there's only one left...",
+                        french: "Je suis stupide ! Bien sûr dans son sac... Oui ! Mais il n'en reste qu'un...",
+                        phonetic: "Aïm stioupide! Euv kors inn heur bag... Yès! Beutt therz onnli wonne lèftt..."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Give it to her.",
+                        french: "Donnez-le-lui.",
+                        phonetic: "Guiv it tou heur."
+                    },
+                    {
+                        speaker: "Man",
+                        english: "She's had difficulty swallowing it. But that's O.K. now. She's feeling better. Thank you.",
+                        french: "Elle a eu du mal à l'avaler. Mais c'est bon maintenant. Elle se sent mieux. Merci.",
+                        phonetic: "Chiz had difikeulti soualoïnneu it. Beutt thats O-kéï naou. Chiz filinneu bèteur. Thannk you."
+                    },
+                    {
+                        speaker: "Operator",
+                        english: "Don't worry, Sir. Stay with her. Help is on its way. Bye!",
+                        french: "Ne vous inquiétez pas, Monsieur. Restez avec elle. L'aide est en route. Au revoir !",
+                        phonetic: "Donnt ouori, Seur. Stéï ouith heur. Hèlp iz onne its ouéï. Baï!"
+                    },
+                    {
+                        speaker: "Man",
+                        english: "Bye!",
+                        french: "Au revoir !",
+                        phonetic: "Baï!"
+                    }
+                ]
+            }
+        ];
+
+        let currentDialogue = 0;
+        let isTraining = false;
+        let trainingTimeout = null;
+        let currentLineIndex = 0;
+
+        // Karaoke mode variables
+        let isKaraokeMode = false;
+        let karaokeLineIndex = 0;
+        let recognition = null;
+        let isRecording = false;
+        let recognizedText = '';
+        let micPermissionGranted = false;
+        let mediaStream = null;
+        let karaokeResults = []; // Store all results for final summary
+
+        // Initialize speech recognition
+        function initSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.lang = 'en-US';
+                recognition.continuous = true;
+                recognition.interimResults = true;  // Enable interim results for better capture
+                recognition.maxAlternatives = 3;    // Get more alternatives for better matching
+            }
+        }
+
+        // Request microphone permission using getUserMedia (persistent)
+        async function requestMicrophonePermission() {
+            try {
+                // Don't stop any existing stream
+                if (!mediaStream) {
+                    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    micPermissionGranted = true;
+                    console.log('✅ Microphone permission granted and stream active');
+                }
+                return true;
+            } catch (error) {
+                console.error('Microphone permission denied:', error);
+                alert('❌ Accès au microphone refusé. Veuillez autoriser l\'accès au microphone dans les paramètres de votre navigateur.');
+                return false;
+            }
+        }
+
+        initSpeechRecognition();
+
+        // Initialize
+        function init() {
+            renderDialogueButtons();
+            renderDialogue();
+            setupEventListeners();
+        }
+
+        function renderDialogueButtons() {
+            const selector = document.getElementById('dialogueSelector');
+            selector.innerHTML = dialogues.map((d, i) => 
+                `<button class="dialogue-btn ${i === 0 ? 'active' : ''}" data-index="${i}">${d.title}</button>`
+            ).join('');
+        }
+
+        function renderDialogue() {
+            const content = document.getElementById('dialogueContent');
+            const dialogue = dialogues[currentDialogue];
+            
+            content.innerHTML = dialogue.lines.map((line, index) => `
+                <div class="line ${line.speaker === 'Operator' ? 'operator' : 'other'}" data-index="${index}">
+                    <div class="speaker">${line.speaker === 'Operator' ? '🎧 ' : '📞 '}${line.speaker}</div>
+                    <div class="text-row">
+                        <span class="label">🇬🇧 Anglais:</span>
+                        <span class="text english">${line.english}</span>
+                        ${line.speaker === 'Operator' ? `<button class="audio-btn" data-index="${index}">🔊 Écouter</button>` : ''}
+                    </div>
+                    <div class="text-row">
+                        <span class="label">🇫🇷 Français:</span>
+                        <span class="text french">${line.french}</span>
+                    </div>
+                    <div class="text-row">
+                        <span class="label">📖 Prononciation:</span>
+                        <span class="text phonetic">${line.phonetic}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setupEventListeners() {
+            // Dialogue selector buttons
+            document.getElementById('dialogueSelector').addEventListener('click', (e) => {
+                if (e.target.classList.contains('dialogue-btn')) {
+                    stopTraining();
+                    const index = parseInt(e.target.dataset.index);
+                    currentDialogue = index;
+                    
+                    document.querySelectorAll('.dialogue-btn').forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+                    
+                    renderDialogue();
+                }
+            });
+
+            // Audio buttons
+            document.getElementById('dialogueContent').addEventListener('click', (e) => {
+                if (e.target.classList.contains('audio-btn')) {
+                    const index = parseInt(e.target.dataset.index);
+                    speakText(dialogues[currentDialogue].lines[index].english);
+                }
+            });
+
+            // Train button
+            document.getElementById('trainBtn').addEventListener('click', toggleTraining);
+
+            // Karaoke button
+            document.getElementById('karaokeBtn').addEventListener('click', toggleKaraoke);
+
+            // Karaoke controls
+            document.getElementById('listenKaraokeBtn').addEventListener('click', listenKaraoke);
+            document.getElementById('recordBtn').addEventListener('click', toggleRecording);
+            document.getElementById('nextKaraokeBtn').addEventListener('click', nextKaraokeLine);
+
+            // Reset button
+            document.getElementById('resetBtn').addEventListener('click', () => {
+                stopTraining();
+                stopKaraoke();
+                currentLineIndex = 0;
+                document.querySelectorAll('.line').forEach(line => line.classList.remove('active'));
+            });
+        }
+
+        function speakText(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            speechSynthesis.cancel(); // Stop any ongoing speech
+            speechSynthesis.speak(utterance);
+        }
+
+        function toggleTraining() {
+            if (isTraining) {
+                stopTraining();
+            } else {
+                startTraining();
+            }
+        }
+
+        function startTraining() {
+            isTraining = true;
+            currentLineIndex = 0;
+            document.getElementById('trainBtn').textContent = '⏸️ Arrêter l\'entraînement';
+            document.getElementById('trainBtn').classList.add('active');
+            playNextLine();
+        }
+
+        function stopTraining() {
+            isTraining = false;
+            if (trainingTimeout) {
+                clearTimeout(trainingTimeout);
+                trainingTimeout = null;
+            }
+            speechSynthesis.cancel();
+            document.getElementById('trainBtn').textContent = '▶️ Mode Entraînement';
+            document.getElementById('trainBtn').classList.remove('active');
+            document.getElementById('timer').textContent = '';
+            document.getElementById('pauseIndicator').classList.remove('visible');
+            document.querySelectorAll('.line').forEach(line => line.classList.remove('active'));
+        }
+
+        function playNextLine() {
+            if (!isTraining) return;
+
+            const dialogue = dialogues[currentDialogue];
+            
+            if (currentLineIndex >= dialogue.lines.length) {
+                stopTraining();
+                alert('🎉 Entraînement terminé ! Excellent travail !');
+                return;
+            }
+
+            const line = dialogue.lines[currentLineIndex];
+            const lineElement = document.querySelector(`.line[data-index="${currentLineIndex}"]`);
+            
+            // Remove active class from all lines
+            document.querySelectorAll('.line').forEach(l => l.classList.remove('active'));
+            
+            // Add active class to current line
+            if (lineElement) {
+                lineElement.classList.add('active');
+                lineElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            if (line.speaker === 'Operator') {
+                // This is the operator (you) - just show the text and wait
+                document.getElementById('pauseIndicator').classList.add('visible');
+                document.getElementById('timer').textContent = '⏸️ C\'est à vous ! Lisez la phrase...';
+                
+                // Wait 8 seconds before moving to next line
+                trainingTimeout = setTimeout(() => {
+                    document.getElementById('pauseIndicator').classList.remove('visible');
+                    currentLineIndex++;
+                    playNextLine();
+                }, 8000);
+            } else {
+                // This is the other person - speak it
+                document.getElementById('pauseIndicator').classList.remove('visible');
+                document.getElementById('timer').textContent = '🔊 Écoutez attentivement...';
+                
+                const utterance = new SpeechSynthesisUtterance(line.english);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85;
+                
+                utterance.onend = () => {
+                    // Wait 1 second after speaking before moving to next line
+                    trainingTimeout = setTimeout(() => {
+                        currentLineIndex++;
+                        playNextLine();
+                    }, 1000);
+                };
+                
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // ========== KARAOKE MODE FUNCTIONS ==========
+
+        function toggleKaraoke() {
+            if (isKaraokeMode) {
+                stopKaraoke();
+            } else {
+                startKaraoke();
+            }
+        }
+
+        function startKaraoke() {
+            if (!recognition) {
+                alert('❌ Désolé, votre navigateur ne supporte pas la reconnaissance vocale. Veuillez utiliser Chrome, Edge ou Safari.');
+                return;
+            }
+
+            // Request microphone permission once if not already granted
+            if (!micPermissionGranted) {
+                requestMicrophonePermission().then((granted) => {
+                    if (granted) {
+                        startKaraokeMode();
+                    }
+                });
+            } else {
+                startKaraokeMode();
+            }
+        }
+
+        function startKaraokeMode() {
+            stopTraining(); // Stop training mode if active
+            isKaraokeMode = true;
+            karaokeLineIndex = 0;
+            recognizedText = '';
+            karaokeResults = []; // Reset results for new session
+
+            document.getElementById('karaokeBtn').textContent = '⏸️ Arrêter le Karaoké';
+            document.getElementById('karaokeBtn').classList.add('active');
+            document.getElementById('karaokeContainer').classList.add('active');
+            document.getElementById('dialogueContent').style.display = 'none';
+
+            // Start continuous recognition for entire dialogue
+            startLongContinuousRecognition();
+
+            // Start the automatic dialogue
+            playKaraokeDialogue();
+        }
+
+        function startLongContinuousRecognition() {
+            if (!recognition) return;
+
+            console.log('Starting long continuous recognition session...');
+
+            recognition.onstart = () => {
+                console.log('✅ Recognition started successfully');
+            };
+
+            recognition.onresult = (event) => {
+                console.log('Speech result received:', event);
+                
+                // Only process if we're actively recording
+                if (!isRecording) {
+                    console.log('Not recording, ignoring result');
+                    return;
+                }
+
+                // Get the latest result
+                const results = event.results;
+                const lastResultIndex = results.length - 1;
+                const lastResult = results[lastResultIndex];
+                
+                // Show interim results for feedback
+                if (!lastResult.isFinal) {
+                    const interimTranscript = lastResult[0].transcript;
+                    console.log('Interim:', interimTranscript);
+                    // Show what's being captured in real-time
+                    document.getElementById('recordingStatus').innerHTML = `
+                        <div class="recording">
+                            <div class="recording-indicator">🔴 ENREGISTREMENT EN COURS</div>
+                            <div style="margin-top: 10px; color: #6b7280; font-style: italic;">Vous dites: "${interimTranscript}"</div>
+                        </div>
+                    `;
+                }
+                
+                // Process final result
+                if (lastResult.isFinal) {
+                    // Try to get the best alternative
+                    let bestTranscript = lastResult[0].transcript;
+                    let bestConfidence = lastResult[0].confidence || 0;
+                    
+                    // Check all alternatives for better match
+                    for (let i = 0; i < Math.min(lastResult.length, 3); i++) {
+                        const alt = lastResult[i];
+                        console.log(`Alternative ${i}: "${alt.transcript}" (confidence: ${alt.confidence})`);
+                        if (alt.confidence > bestConfidence) {
+                            bestTranscript = alt.transcript;
+                            bestConfidence = alt.confidence;
+                        }
+                    }
+                    
+                    recognizedText = bestTranscript;
+                    console.log('✅ Final recognized text:', recognizedText, '(confidence:', bestConfidence, ')');
+                    isRecording = false;
+                    checkPronunciationAndContinue();
+                }
+            };
+
+            recognition.onspeechstart = () => {
+                console.log('🎤 Speech detected');
+            };
+
+            recognition.onspeechend = () => {
+                console.log('🔇 Speech ended');
+            };
+
+            recognition.onerror = (event) => {
+                console.error('❌ Recognition error:', event.error);
+                
+                if (event.error === 'not-allowed') {
+                    alert('❌ Accès au microphone refusé. Veuillez autoriser l\'accès au microphone et réessayer.');
+                    stopKaraoke();
+                } else if (event.error === 'no-speech') {
+                    console.log('⚠️ No speech error - but continuing to listen...');
+                    // Don't show any warning, just keep listening
+                    // The continuous mode will keep going
+                } else if (event.error === 'aborted') {
+                    console.log('Recognition aborted');
+                } else if (event.error === 'audio-capture') {
+                    alert('❌ Erreur de capture audio. Vérifiez votre microphone.');
+                    stopKaraoke();
+                } else {
+                    console.log('Other error:', event.error);
+                }
+            };
+
+            recognition.onend = () => {
+                console.log('⚠️ Recognition ended (Chrome ~60s limit)');
+                // If karaoke is still active, restart immediately using EXISTING permission
+                if (isKaraokeMode) {
+                    console.log('🔄 Restarting recognition seamlessly...');
+                    // Small delay to ensure clean restart
+                    setTimeout(() => {
+                        if (isKaraokeMode) {
+                            try {
+                                // Since mediaStream is still active, this should NOT ask for permission again
+                                recognition.start();
+                                console.log('✅ Recognition restarted (using existing permission)');
+                            } catch (e) {
+                                console.error('❌ Error restarting:', e);
+                                // If already started, just continue
+                                if (e.message && e.message.includes('already started')) {
+                                    console.log('Already running, continuing...');
+                                } else {
+                                    // Last resort: try one more time after a longer delay
+                                    setTimeout(() => {
+                                        if (isKaraokeMode) {
+                                            try {
+                                                recognition.start();
+                                                console.log('✅ Recognition restarted on second attempt');
+                                            } catch (err) {
+                                                console.error('❌ Failed to restart recognition:', err);
+                                            }
+                                        }
+                                    }, 500);
+                                }
+                            }
+                        }
+                    }, 200);
+                }
+            };
+
+            // Start recognition - will ask for permission ONCE
+            try {
+                recognition.start();
+                console.log('🎤 Recognition start() called');
+            } catch (e) {
+                console.error('Error starting recognition:', e);
+                if (e.message && e.message.includes('already started')) {
+                    console.log('Already started, continuing...');
+                } else {
+                    alert('❌ Erreur de démarrage du microphone. Veuillez réessayer.');
+                }
+            }
+        }
+
+        function stopKaraoke() {
+            isKaraokeMode = false;
+            isRecording = false;
+            
+            // Stop recognition
+            if (recognition) {
+                try {
+                    recognition.stop();
+                    console.log('🎤 Recognition stopped');
+                } catch(e) {
+                    console.log('Recognition already stopped');
+                }
+            }
+            
+            // IMPORTANT: Keep mediaStream active for future karaoke sessions
+            // Only stop it if user explicitly wants to (not implemented here)
+            // This prevents re-asking for permission
+            console.log('💡 Keeping mediaStream active for future use');
+            
+            speechSynthesis.cancel();
+
+            document.getElementById('karaokeBtn').textContent = '🎤 Mode Karaoké';
+            document.getElementById('karaokeBtn').classList.remove('active');
+            document.getElementById('karaokeContainer').classList.remove('active');
+            document.getElementById('dialogueContent').style.display = 'block';
+            document.getElementById('recordingStatus').innerHTML = '';
+            document.getElementById('scoreDisplay').innerHTML = '';
+            document.getElementById('feedback').innerHTML = '';
+        }
+
+        function playKaraokeDialogue() {
+            if (!isKaraokeMode) return;
+
+            const dialogue = dialogues[currentDialogue];
+            
+            if (karaokeLineIndex >= dialogue.lines.length) {
+                // End of dialogue - show final summary
+                showFinalSummary();
+                return;
+            }
+
+            const line = dialogue.lines[karaokeLineIndex];
+            
+            // Update display with INLINE STYLES to ensure they work
+            document.getElementById('karaokeSpeaker').textContent = (line.speaker === 'Operator' ? '🎧 ' : '📞 ') + line.speaker;
+            
+            const textElement = document.getElementById('karaokeText');
+            const frenchElement = document.getElementById('karaokeFrench');
+            const phoneticElement = document.getElementById('karaokePhonetic');
+            
+            // Set text content
+            textElement.textContent = line.english;
+            frenchElement.textContent = line.french;
+            phoneticElement.textContent = line.phonetic;
+            
+            // Apply INLINE styles for operator (your lines)
+            if (line.speaker === 'Operator') {
+                textElement.style.fontSize = '2.2em';
+                textElement.style.fontWeight = '900';
+                textElement.style.color = '#000000';
+                textElement.style.textShadow = '2px 2px 4px rgba(0,0,0,0.2)';
+                textElement.style.fontFamily = 'Arial, Helvetica, Verdana, sans-serif';
+                textElement.style.letterSpacing = '0.5px';
+                textElement.style.lineHeight = '1.6';
+            } else {
+                textElement.style.fontSize = '1.4em';
+                textElement.style.fontWeight = '600';
+                textElement.style.color = '#1f2937';
+                textElement.style.textShadow = 'none';
+                textElement.style.fontFamily = 'inherit';
+                textElement.style.letterSpacing = 'normal';
+            }
+            
+            // FORCE red color for French translation
+            frenchElement.style.color = '#dc2626';
+            frenchElement.style.fontWeight = '700';
+            frenchElement.style.fontSize = '1.3em';
+            
+            // FORCE better font for phonetic
+            phoneticElement.style.fontFamily = 'Arial, Helvetica, sans-serif';
+            phoneticElement.style.fontSize = '1.3em';
+            phoneticElement.style.fontWeight = '600';
+            phoneticElement.style.color = '#7c3aed';
+            phoneticElement.style.letterSpacing = '1px';
+            
+            document.getElementById('scoreDisplay').innerHTML = '';
+            document.getElementById('feedback').innerHTML = '';
+
+            if (line.speaker === 'Operator') {
+                // This is your turn - start recording
+                showYourTurn();
+            } else {
+                // Other person speaks - play audio then wait for you
+                playOtherPersonLine(line);
+            }
+        }
+
+        function showFinalSummary() {
+            // Stop microphone first
+            stopKaraoke();
+
+            // Calculate overall stats
+            let totalAccuracy = 0;
+            let totalCorrect = 0;
+            let totalWords = 0;
+            
+            karaokeResults.forEach(result => {
+                totalAccuracy += result.accuracy;
+                totalCorrect += result.correctWords;
+                totalWords += result.totalWords;
+            });
+
+            const averageAccuracy = Math.round(totalAccuracy / karaokeResults.length);
+            
+            // Build summary HTML
+            let summaryHTML = `
+                <div style="max-width: 900px; margin: 20px auto; background: white; border-radius: 20px; padding: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+                    <h1 style="text-align: center; color: #667eea; margin-bottom: 20px;">📊 Récapitulatif de votre Performance</h1>
+                    
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 15px; margin-bottom: 30px; text-align: center;">
+                        <h2 style="margin: 0 0 10px 0;">Score Global</h2>
+                        <div style="font-size: 3em; font-weight: bold;">${averageAccuracy}%</div>
+                        <div style="font-size: 1.2em;">${totalCorrect} / ${totalWords} mots corrects</div>
+                    </div>
+                    
+                    <h2 style="color: #667eea; margin-bottom: 15px;">📝 Détails par réplique :</h2>
+            `;
+
+            // Add details for each line
+            karaokeResults.forEach((result, index) => {
+                const statusColor = result.accuracy >= 80 ? '#10b981' : result.accuracy >= 60 ? '#f59e0b' : '#ef4444';
+                const statusEmoji = result.accuracy >= 80 ? '✅' : result.accuracy >= 60 ? '⚠️' : '❌';
+                
+                summaryHTML += `
+                    <div style="background: #f9fafb; border-left: 5px solid ${statusColor}; padding: 15px; margin-bottom: 15px; border-radius: 8px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <strong style="font-size: 1.1em;">Réplique ${index + 1}</strong>
+                            <span style="background: ${statusColor}; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold;">
+                                ${statusEmoji} ${result.accuracy}%
+                            </span>
+                        </div>
+                        
+                        <div style="margin-bottom: 8px;">
+                            <strong>Attendu :</strong> <span style="color: #1f2937;">${result.expectedText}</span>
+                        </div>
+                        
+                        <div style="margin-bottom: 8px;">
+                            <strong>Vous avez dit :</strong> <span style="color: #6b7280;">"${result.spokenText}"</span>
+                        </div>
+                `;
+
+                // Show errors if any
+                if (result.incorrectWords.length > 0) {
+                    summaryHTML += `
+                        <div style="background: #fee2e2; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                            <strong style="color: #991b1b;">🔴 Mots incorrects :</strong><br>
+                    `;
+                    result.incorrectWords.forEach(word => {
+                        summaryHTML += `<span style="color: #991b1b;">• Attendu: "<strong>${word.expected}</strong>" → Vous: "<strong>${word.spoken}</strong>"</span><br>`;
+                    });
+                    summaryHTML += `</div>`;
+                }
+
+                // Show missing words if any
+                if (result.missingWords.length > 0) {
+                    summaryHTML += `
+                        <div style="background: #fef3c7; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                            <strong style="color: #92400e;">⚠️ Mots oubliés :</strong><br>
+                            <span style="color: #92400e;">${result.missingWords.map(w => `"<strong>${w}</strong>"`).join(', ')}</span>
+                        </div>
+                    `;
+                }
+
+                summaryHTML += `</div>`;
+            });
+
+            // Add recommendations
+            summaryHTML += `
+                <div style="background: #dbeafe; padding: 20px; border-radius: 15px; margin-top: 30px;">
+                    <h3 style="color: #1e40af; margin-bottom: 10px;">💡 Recommandations :</h3>
+            `;
+
+            if (averageAccuracy >= 90) {
+                summaryHTML += `<p style="color: #1e3a8a;">🌟 <strong>Excellent travail !</strong> Votre prononciation est excellente. Continuez comme ça !</p>`;
+            } else if (averageAccuracy >= 70) {
+                summaryHTML += `<p style="color: #1e3a8a;">👍 <strong>Bon travail !</strong> Vous êtes sur la bonne voie. Pratiquez les mots qui vous posent encore problème.</p>`;
+            } else {
+                summaryHTML += `<p style="color: #1e3a8a;">💪 <strong>Continuez à pratiquer !</strong> Écoutez attentivement les modèles audio et répétez plusieurs fois les phrases difficiles.</p>`;
+            }
+
+            summaryHTML += `
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button onclick="location.reload()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 15px 40px; font-size: 1.1em; font-weight: bold; border-radius: 10px; cursor: pointer;">
+                        🔄 Recommencer
+                    </button>
+                </div>
+            </div>
+            `;
+
+            // Display the summary
+            document.body.innerHTML = summaryHTML;
+        }
+
+        function playOtherPersonLine(line) {
+            document.getElementById('recordingStatus').innerHTML = `
+                <div style="text-align: center; padding: 15px; background: #dbeafe; border-radius: 10px; margin-bottom: 15px;">
+                    <div style="font-size: 1.2em; color: #1e40af; font-weight: bold;">🔊 ${line.speaker} parle...</div>
+                    <div style="color: #1e3a8a; margin-top: 5px;">Écoutez attentivement</div>
+                </div>
+            `;
+
+            const utterance = new SpeechSynthesisUtterance(line.english);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.85;
+            
+            utterance.onend = () => {
+                // Wait 1 second then move to next line
+                setTimeout(() => {
+                    karaokeLineIndex++;
+                    playKaraokeDialogue();
+                }, 1000);
+            };
+            
+            speechSynthesis.speak(utterance);
+        }
+
+        function showYourTurn() {
+            document.getElementById('recordingStatus').innerHTML = `
+                <div style="text-align: center; padding: 15px; background: #fef3c7; border-radius: 10px; margin-bottom: 15px;">
+                    <div style="font-size: 1.2em; color: #92400e; font-weight: bold;">⏳ Préparez-vous...</div>
+                    <div style="color: #78350f; margin-top: 5px;">L'enregistrement va commencer dans 2 secondes</div>
+                </div>
+            `;
+
+            // Reset recognized text for new recording
+            recognizedText = '';
+
+            // Wait 2 seconds before starting recording
+            setTimeout(() => {
+                if (isKaraokeMode) {
+                    startAutomaticRecording();
+                }
+            }, 2000);
+        }
+
+        function startAutomaticRecording() {
+            if (!recognition || !isKaraokeMode) return;
+
+            // Reset the recognized text for this new recording
+            recognizedText = '';
+            isRecording = true;
+
+            console.log('Ready to capture speech...');
+
+            document.getElementById('recordingStatus').innerHTML = `
+                <div class="recording">
+                    <div class="recording-indicator">🔴 ENREGISTREMENT EN COURS</div>
+                    <div>C'est à vous ! Parlez maintenant...</div>
+                </div>
+            `;
+
+            // No timeout - let the user speak as long as they need
+            // The recognition will naturally detect when speech ends
+        }
+
+        function checkPronunciationAndContinue() {
+            const dialogue = dialogues[currentDialogue];
+            const expectedText = dialogue.lines[karaokeLineIndex].english.toLowerCase();
+            const spokenText = recognizedText.toLowerCase();
+
+            // Clean and normalize text
+            const cleanExpected = expectedText.replace(/[.,!?;:]/g, '').trim();
+            const cleanSpoken = spokenText.replace(/[.,!?;:]/g, '').trim();
+
+            const expectedWords = cleanExpected.split(/\s+/);
+            const spokenWords = cleanSpoken.split(/\s+/);
+
+            // Calculate similarity
+            let correctWords = 0;
+            let totalWords = expectedWords.length;
+            let incorrectWords = [];
+            let missingWords = [];
+            
+            // Create highlighted text
+            let highlightedText = '';
+            
+            expectedWords.forEach((expectedWord, index) => {
+                const spokenWord = spokenWords[index] || '';
+                const similarity = calculateSimilarity(expectedWord, spokenWord);
+                
+                let className = 'word ';
+                if (similarity > 0.7) {
+                    className += 'correct';
+                    correctWords++;
+                } else if (spokenWords[index]) {
+                    className += 'incorrect';
+                    incorrectWords.push({expected: expectedWord, spoken: spokenWord});
+                } else {
+                    className += 'missing';
+                    missingWords.push(expectedWord);
+                }
+                
+                highlightedText += `<span class="${className}">${expectedWord}</span> `;
+            });
+
+            const accuracy = Math.round((correctWords / totalWords) * 100);
+
+            // Store result for final summary
+            karaokeResults.push({
+                lineIndex: karaokeLineIndex,
+                expectedText: dialogue.lines[karaokeLineIndex].english,
+                spokenText: recognizedText,
+                accuracy: accuracy,
+                correctWords: correctWords,
+                totalWords: totalWords,
+                incorrectWords: incorrectWords,
+                missingWords: missingWords
+            });
+
+            // Display score
+            document.getElementById('scoreDisplay').innerHTML = `
+                <div>Score de précision: ${accuracy}% (${correctWords}/${totalWords} mots corrects)</div>
+            `;
+
+            // Display highlighted text
+            document.getElementById('karaokeText').innerHTML = highlightedText;
+
+            // Display feedback
+            let feedbackClass = '';
+            let feedbackText = '';
+            let waitTime = 2000; // Default wait time
+            
+            if (accuracy >= 80) {
+                feedbackClass = 'excellent';
+                feedbackText = '🌟 Excellent ! Continuons...';
+                waitTime = 2000;
+            } else if (accuracy >= 60) {
+                feedbackClass = 'good';
+                feedbackText = '👍 Bien ! Continuons...';
+                waitTime = 2500;
+            } else {
+                feedbackClass = 'needs-practice';
+                feedbackText = '💪 Pas mal ! Continuons... (Vous avez dit: "' + recognizedText + '")';
+                waitTime = 3000;
+            }
+
+            document.getElementById('feedback').innerHTML = `
+                <div class="feedback ${feedbackClass}">
+                    ${feedbackText}
+                </div>
+            `;
+
+            document.getElementById('recordingStatus').innerHTML = '';
+
+            // Automatically continue to next line after showing feedback
+            setTimeout(() => {
+                if (isKaraokeMode) {
+                    karaokeLineIndex++;
+                    playKaraokeDialogue();
+                }
+            }, waitTime);
+        }
+
+        function loadKaraokeLine() {
+            const dialogue = dialogues[currentDialogue];
+            
+            // Find next operator line
+            while (karaokeLineIndex < dialogue.lines.length && dialogue.lines[karaokeLineIndex].speaker !== 'Operator') {
+                karaokeLineIndex++;
+            }
+
+            if (karaokeLineIndex >= dialogue.lines.length) {
+                alert('🎉 Félicitations ! Vous avez terminé toutes les phrases de l\'opérateur pour ce dialogue !');
+                stopKaraoke();
+                return;
+            }
+
+            const line = dialogue.lines[karaokeLineIndex];
+            
+            document.getElementById('karaokeSpeaker').textContent = '🎧 ' + line.speaker;
+            document.getElementById('karaokeText').textContent = line.english;
+            document.getElementById('karaokeFrench').textContent = line.french;
+            document.getElementById('karaokePhonetic').textContent = line.phonetic;
+            
+            document.getElementById('scoreDisplay').innerHTML = '';
+            document.getElementById('feedback').innerHTML = '';
+            document.getElementById('nextKaraokeBtn').disabled = true;
+            recognizedText = '';
+        }
+
+        function listenKaraoke() {
+            const dialogue = dialogues[currentDialogue];
+            const line = dialogue.lines[karaokeLineIndex];
+            speakText(line.english);
+        }
+
+        function toggleRecording() {
+            if (isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        }
+
+        function startRecording() {
+            if (!recognition) return;
+
+            isRecording = true;
+            document.getElementById('recordBtn').textContent = '⏹️ Arrêter l\'enregistrement';
+            document.getElementById('recordBtn').classList.add('recording');
+            document.getElementById('recordingStatus').innerHTML = `
+                <div class="recording">
+                    <div class="recording-indicator">🔴 ENREGISTREMENT EN COURS</div>
+                    <div>Parlez maintenant...</div>
+                </div>
+            `;
+
+            recognition.start();
+
+            recognition.onresult = (event) => {
+                recognizedText = event.results[0][0].transcript;
+                stopRecording();
+                checkPronunciation();
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Recognition error:', event.error);
+                stopRecording();
+                alert('❌ Erreur de reconnaissance vocale. Veuillez réessayer.');
+            };
+
+            recognition.onend = () => {
+                if (isRecording) {
+                    isRecording = false;
+                    document.getElementById('recordBtn').textContent = '🎤 Enregistrer ma voix';
+                    document.getElementById('recordBtn').classList.remove('recording');
+                    document.getElementById('recordingStatus').innerHTML = '';
+                }
+            };
+        }
+
+        function stopRecording() {
+            if (recognition && isRecording) {
+                recognition.stop();
+            }
+            isRecording = false;
+            document.getElementById('recordBtn').textContent = '🎤 Enregistrer ma voix';
+            document.getElementById('recordBtn').classList.remove('recording');
+            document.getElementById('recordingStatus').innerHTML = '';
+        }
+
+        function checkPronunciation() {
+            const dialogue = dialogues[currentDialogue];
+            const expectedText = dialogue.lines[karaokeLineIndex].english.toLowerCase();
+            const spokenText = recognizedText.toLowerCase();
+
+            // Clean and normalize text
+            const cleanExpected = expectedText.replace(/[.,!?;:]/g, '').trim();
+            const cleanSpoken = spokenText.replace(/[.,!?;:]/g, '').trim();
+
+            const expectedWords = cleanExpected.split(/\s+/);
+            const spokenWords = cleanSpoken.split(/\s+/);
+
+            // Calculate similarity
+            let correctWords = 0;
+            let totalWords = expectedWords.length;
+            
+            // Create highlighted text
+            let highlightedText = '';
+            
+            expectedWords.forEach((expectedWord, index) => {
+                const spokenWord = spokenWords[index] || '';
+                const similarity = calculateSimilarity(expectedWord, spokenWord);
+                
+                let className = 'word ';
+                if (similarity > 0.7) {
+                    className += 'correct';
+                    correctWords++;
+                } else if (spokenWords[index]) {
+                    className += 'incorrect';
+                } else {
+                    className += 'missing';
+                }
+                
+                highlightedText += `<span class="${className}">${expectedWord}</span> `;
+            });
+
+            const accuracy = Math.round((correctWords / totalWords) * 100);
+
+            // Display score
+            document.getElementById('scoreDisplay').innerHTML = `
+                <div>Score de précision: ${accuracy}% (${correctWords}/${totalWords} mots corrects)</div>
+            `;
+
+            // Display highlighted text
+            document.getElementById('karaokeText').innerHTML = highlightedText;
+
+            // Display feedback
+            let feedbackClass = '';
+            let feedbackText = '';
+            
+            if (accuracy >= 90) {
+                feedbackClass = 'excellent';
+                feedbackText = '🌟 Excellent ! Votre prononciation est parfaite !';
+                document.getElementById('nextKaraokeBtn').disabled = false;
+            } else if (accuracy >= 70) {
+                feedbackClass = 'good';
+                feedbackText = '👍 Bien ! Quelques petites erreurs, mais c\'est un bon début. Réessayez pour améliorer !';
+            } else {
+                feedbackClass = 'needs-practice';
+                feedbackText = '💪 Continuez à pratiquer ! Écoutez le modèle et réessayez.';
+            }
+
+            document.getElementById('feedback').innerHTML = `
+                <div class="feedback ${feedbackClass}">
+                    ${feedbackText}
+                    <div style="margin-top: 10px; font-size: 0.9em;">Vous avez dit: "${recognizedText}"</div>
+                </div>
+            `;
+        }
+
+        function calculateSimilarity(str1, str2) {
+            const len1 = str1.length;
+            const len2 = str2.length;
+            const matrix = [];
+
+            for (let i = 0; i <= len1; i++) {
+                matrix[i] = [i];
+            }
+
+            for (let j = 0; j <= len2; j++) {
+                matrix[0][j] = j;
+            }
+
+            for (let i = 1; i <= len1; i++) {
+                for (let j = 1; j <= len2; j++) {
+                    const cost = str1[i - 1] === str2[j - 1] ? 0 : 1;
+                    matrix[i][j] = Math.min(
+                        matrix[i - 1][j] + 1,
+                        matrix[i][j - 1] + 1,
+                        matrix[i - 1][j - 1] + cost
+                    );
+                }
+            }
+
+            const distance = matrix[len1][len2];
+            const maxLen = Math.max(len1, len2);
+            return maxLen === 0 ? 1 : 1 - distance / maxLen;
+        }
+
+        function nextKaraokeLine() {
+            karaokeLineIndex++;
+            loadKaraokeLine();
+        }
+
+        // ========== END KARAOKE MODE FUNCTIONS ==========
+
+        // Initialize app
+        init();
+    </script>
+</body>
+</html>
